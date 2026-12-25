@@ -459,45 +459,33 @@ main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);bord
 #comecar>.antes{margin:18px 0 0;max-width:40em}
 @media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
 
-/* ===== v2.1 (25/12/2026): uma cor por nível; amarelo cheio continua só em botão e número ===== */
-.cor1{--cor:#38bdf8;--corf:#38bdf8}.cor2{--cor:#fb923c;--corf:#fb923c}.cor3{--cor:#f472b6;--corf:#f472b6}.cor4{--cor:#22d3ee;--corf:#22d3ee}
-body.light .cor1{--cor:#1d4ed8}body.light .cor2{--cor:#9a3412}body.light .cor3{--cor:#9d174d}body.light .cor4{--cor:#155e75}
-.mp{border-top:5px solid var(--corf)}.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+.cor1,.cor2,.cor3,.cor4,.passo.extra{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
 .trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
 .trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
 .p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
 .p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
 .p-topo .resposta{margin-bottom:0}
 .parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
-.lab{border-color:var(--corf);background:color-mix(in srgb,var(--corf) 9%,var(--bg2))}
 .lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
 .faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
 .faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
 .faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
-.faz li{border-left:5px solid var(--corf)}.faz li>div:first-child h5{color:var(--cor)}
-.parte .guarde{border-color:var(--corf);background:color-mix(in srgb,var(--corf) 9%,var(--card))}.parte .guarde span{color:var(--cor)}
-.lado tr[class^=cor] th{color:var(--cor)}.lado tr[class^=cor]{box-shadow:inset 5px 0 0 var(--corf)}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
 #passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
 #passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
 #passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
-#passos .passo{border-top:5px solid var(--corf)}#passos .passo .n{background:var(--corf);color:#111}
-.passo.extra{--cor:#FACC15;--corf:#FACC15}body.light .passo.extra{--cor:#854d0e}
-#custos .bloco:nth-child(1){border-top:5px solid #fb923c}#custos .bloco:nth-child(2){border-top:5px solid #22d3ee}#custos .bloco:nth-child(3){border-top:5px solid #f472b6}
-#precisa .duas .bloco:nth-child(1),#kit .duas .bloco:nth-child(1){border-top:5px solid #34d399}#precisa .duas .bloco:nth-child(2){border-top:5px solid #fb923c}#kit .duas .bloco:nth-child(2){border-top:5px solid #38bdf8}
 .onde{margin-top:24px}
 @media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
-@media(max-width:680px){.mp{border-top:1px solid var(--line);border-left:5px solid var(--corf)}.faca-cab{margin-top:44px;padding-top:32px}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
 
-/* fundo de cor nas seções principais, para a página não ficar toda preta */
-#passos{background:#0f1f4a}#custos{background:#0b3034}#kit{background:#3a1330}#comecar{background:#0f1f4a}
-body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{background:#d9f5f2}body.light #kit{background:#ffe3ef}
-#passos .sub,#custos .sub,#kit .sub,#comecar .sub{color:var(--txt)}
 .q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
 .kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
 @media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
 
-#precisa{background:#0f1f4a}#prova{background:#0b3034}body.light #precisa{background:#dfeaff}body.light #prova{background:#d9f5f2}
-#precisa .sub,#prova .sub{color:var(--txt)}
 .faca-cab{scroll-margin-top:64px}
 @media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
 .topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
@@ -538,7 +526,7 @@ body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{bac
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El robot es tuyo: la tarea, la memoria y las respuestas quedan en una carpeta de tu computadora.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Dos laptops abiertas lado a lado en una mesa clara, una plateada y una amarilla" height="673" src="../assets/hero.jpg" width="1200"/></figure>
+<figure class="f1"><img alt="Dos laptops abiertas lado a lado, una con luz azul y otra con luz verde" height="673" src="../assets/hero.jpg" width="1200"/></figure>
 </div></header>
 
 <main id="conteudo">
@@ -626,7 +614,7 @@ body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{bac
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h" tabindex="-1">¿Dónde está tu trabajo?</h3>
 <p class="resposta">Una parte está en tu computadora y otra parte solo existe en la cuenta de la empresa. <b>Lo que está solo en la cuenta puede quedar fuera de tu alcance</b> si la cuenta se cierra.</p>
-</div><figure><img alt="Caja blanca llena de carpetas de colores al lado de una laptop" height="505" loading="lazy" src="../assets/nivel-1.jpg" width="900"></figure></div>
+</div><figure><img alt="Cajón lleno de carpetas blancas, con una dorada destacada, junto a una laptop" height="505" loading="lazy" src="../assets/nivel-1.jpg" width="900"></figure></div>
 
 <div class="lab" data-lab="onde">
 <h4>Cierra la cuenta y mira lo que queda</h4>
@@ -672,7 +660,7 @@ body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{bac
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h" tabindex="-1">¿La misma carpeta se abre en otro programa de IA?</h3>
 <p class="resposta">Se abre, pero la IA puede empezar <b>sin saber nada</b> de tu proyecto. Cada programa busca las instrucciones en un archivo con un nombre diferente. Resuélvelo una vez y cambia cuando quieras.</p>
-</div><figure><img alt="Una carpeta amarilla entre dos laptops diferentes" height="505" loading="lazy" src="../assets/nivel-2.jpg" width="900"></figure></div>
+</div><figure><img alt="Una carpeta dorada entre dos laptops con pantalla verde" height="505" loading="lazy" src="../assets/nivel-2.jpg" width="900"></figure></div>
 
 <div class="lab" data-lab="programa">
 <h4>Cambia de programa y mira lo que lee</h4>
@@ -723,7 +711,7 @@ body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{bac
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p3h" tabindex="-1">¿Quién recibe lo que envías?</h3>
 <p class="resposta">Quien <b>ejecuta</b> el modelo, y no quien lo creó. El modelo es el motor: escribe la respuesta en la computadora de alguna empresa, o en la tuya.</p>
-</div><figure><img alt="Dos motores lado a lado, uno cromado y uno rosa" height="505" loading="lazy" src="../assets/nivel-3.jpg" width="900"></figure></div>
+</div><figure><img alt="Dos motores lado a lado, uno cromado y uno dorado" height="505" loading="lazy" src="../assets/nivel-3.jpg" width="900"></figure></div>
 
 <div class="lab" data-lab="modelo">
 <h4>Elige quién lo ejecuta y mira adónde va tu instrucción</h4>
@@ -829,10 +817,10 @@ body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{bac
 <p class="kicker">Preguntas importantes</p>
 <h2>Dos dudas antes de empezar</h2>
 <div class="duas">
-<div class="bloco questao"><img class="q-foto" alt="Auto rojo con una llanta de repuesto nueva al lado" height="505" loading="lazy" src="../assets/q-estepe.jpg" width="900"><h3 class="q-tit"><span>1</span>¿Tengo que dejar la IA que uso hoy?</h3>
+<div class="bloco questao"><img class="q-foto" alt="Llanta de repuesto nueva frente a un auto rojo con el maletero abierto" height="505" loading="lazy" src="../assets/q-estepe.jpg" width="900"><h3 class="q-tit"><span>1</span>¿Tengo que dejar la IA que uso hoy?</h3>
 <p><b>No.</b> Sigue con la que prefieres. El cambio es que deje de ser la única. La suscripción y los archivos siguen donde están, y tú ganas un segundo programa probado antes del día malo.</p>
 <p class="analogia"><b>Como en la vida diaria:</b> nadie cambia de auto porque compró una llanta de repuesto.</p></div>
-<div class="bloco questao"><img class="q-foto" alt="Dos lupas sobre la misma carpeta de documentos" height="505" loading="lazy" src="../assets/q-dados.jpg" width="900"><h3 class="q-tit"><span>2</span>Con dos IA, ¿quién ve mis datos?</h3>
+<div class="bloco questao"><img class="q-foto" alt="Dos lupas sobre el mismo documento" height="505" loading="lazy" src="../assets/q-dados.jpg" width="900"><h3 class="q-tit"><span>2</span>Con dos IA, ¿quién ve mis datos?</h3>
 <p><b>Las dos.</b> Cada empresa que responde lee lo que tú envías. En la prueba de cambio, el kit quita de la copia los archivos de contraseñas más comunes, pero no todos. Y trabajar en una copia no encierra a la IA: la IA todavía puede abrir lo que tú puedes abrir en la computadora.</p>
 <p class="analogia"><b>Como en la vida diaria:</b> contratar a un segundo contador ayuda, pero ahora dos ven tus cuentas.</p></div>
 </div>
@@ -911,7 +899,7 @@ body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{bac
 </div></section>
 
 <section id="comecar"><div class="wrap"><div class="col">
-<figure class="kit-foto"><img alt="Caja de herramientas azul con carpeta, tabla con clip, cuaderno y lápices de colores" height="505" loading="lazy" src="../assets/kit.jpg" width="900"></figure>
+<figure class="kit-foto"><img alt="Maletín negro abierto con un portapapeles, una carpeta dorada, un cuaderno y una brújula" height="505" loading="lazy" src="../assets/kit.jpg" width="900"></figure>
 <p class="kicker">Consigue el kit</p>
 <h2>Copia la instrucción, y tu IA lo instala contigo</h2>
 <ol class="tres">
