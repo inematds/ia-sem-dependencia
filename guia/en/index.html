@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="guia-formato" content="2.1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Without Dependence — four levels so your work doesn't stop because of one company</title>
+<title>AI Without Dependence: your AI can stop, your work can't</title>
+<meta name="theme-color" content="#0c0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%9C%3C/text%3E%3C/svg%3E">
 <meta name="description" content="If the company behind your AI closed your account tomorrow, what would keep going? Set up the 4 levels: files, program, model, and robots. Free kit.">
 <meta property="og:title" content="If your AI shut its doors tomorrow, what would keep working?">
 <meta property="og:description" content="Four levels for working with AI without depending on just one company. Free at inema.club">
@@ -292,9 +295,217 @@
 body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 .jeitos-l>*,.jeito-l>*{min-width:0}@media(max-width:430px){.c1,.c2,.c3{padding:12px 4px}.c1 p,.c2 p,.c3 p{padding:9px 10px;font-size:.9rem}}
 .questao .q-img{max-width:620px;margin:18px 0}
+
+/* ===== guia completo (piloto 25/12/2026) ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): uma cor por nível; amarelo cheio continua só em botão e número ===== */
+.cor1{--cor:#38bdf8;--corf:#38bdf8}.cor2{--cor:#fb923c;--corf:#fb923c}.cor3{--cor:#f472b6;--corf:#f472b6}.cor4{--cor:#22d3ee;--corf:#22d3ee}
+body.light .cor1{--cor:#1d4ed8}body.light .cor2{--cor:#9a3412}body.light .cor3{--cor:#9d174d}body.light .cor4{--cor:#155e75}
+.mp{border-top:5px solid var(--corf)}.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab{border-color:var(--corf);background:color-mix(in srgb,var(--corf) 9%,var(--bg2))}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li{border-left:5px solid var(--corf)}.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf);background:color-mix(in srgb,var(--corf) 9%,var(--card))}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}.lado tr[class^=cor]{box-shadow:inset 5px 0 0 var(--corf)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+#passos .passo{border-top:5px solid var(--corf)}#passos .passo .n{background:var(--corf);color:#111}
+.passo.extra{--cor:#FACC15;--corf:#FACC15}body.light .passo.extra{--cor:#854d0e}
+#custos .bloco:nth-child(1){border-top:5px solid #fb923c}#custos .bloco:nth-child(2){border-top:5px solid #22d3ee}#custos .bloco:nth-child(3){border-top:5px solid #f472b6}
+#precisa .duas .bloco:nth-child(1),#kit .duas .bloco:nth-child(1){border-top:5px solid #34d399}#precisa .duas .bloco:nth-child(2){border-top:5px solid #fb923c}#kit .duas .bloco:nth-child(2){border-top:5px solid #38bdf8}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.mp{border-top:1px solid var(--line);border-left:5px solid var(--corf)}.faca-cab{margin-top:44px;padding-top:32px}}
+
+/* fundo de cor nas seções principais, para a página não ficar toda preta */
+#passos{background:#0f1f4a}#custos{background:#0b3034}#kit{background:#3a1330}#comecar{background:#0f1f4a}
+body.light #passos,body.light #comecar{background:#dfeaff}body.light #custos{background:#d9f5f2}body.light #kit{background:#ffe3ef}
+#passos .sub,#custos .sub,#kit .sub,#comecar .sub{color:var(--txt)}
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+#precisa{background:#0f1f4a}#prova{background:#0b3034}body.light #precisa{background:#dfeaff}body.light #prova{background:#d9f5f2}
+#precisa .sub,#prova .sub{color:var(--txt)}
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Skip to content</a>
 <div class="topo"><div class="wrap">
   <span class="marca">
     <a class="logo" href="#top">🪜 AI Without Dependence</a>
@@ -303,7 +514,7 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 levels</a><a href="#importantes">Key questions</a><a href="#kit">What you get</a><a href="#custos">How much it costs</a><a href="#comecar">In practice</a></nav>
+  <nav class="menu" aria-label="Sections"><a href="#quem">Where to start</a><a href="#passos">How to do it</a><a href="#jeitos">4 levels</a><a href="#custos">How much it costs</a><a href="#comecar">Get the kit</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
 </div></div>
 
@@ -313,7 +524,7 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 <span class="marcao"><span class="nm">AI Without Dependence</span> <span class="esp">Four levels: files, program, model, and robots</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">Your AI can stop.</span> <span class="l">Your work can't.</span> <span class="l">Set up the 4 levels.</span></span>
 </h1>
-<p class="lead">Today, one company usually stores your chats, gives you the screen, runs the model, and handles your automatic tasks. If the account gets closed, everything stops at once. This kit shows what depends on a single company and helps you separate it, one level at a time.</p>
+<p class="lead">Today, one company usually stores your chats, makes the program you use, runs the model, and handles your automatic tasks. If the account gets closed, everything stops at once. This kit shows what depends on a single company and helps you separate it, one level at a time.</p>
 </div>
 <figure class="f2"><img alt="AI Without Dependence banner: your work with AI, without depending on a single company" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -327,200 +538,303 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The robot is yours: its tasks, memory, and answers stay in a folder on your computer.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Two laptops side by side, one with white light and the other with yellow light" height="617" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Two open laptops side by side on a bright desk, one silver and one yellow" height="673" src="../assets/hero.jpg" width="1200"/></figure>
 </div></header>
 
-<main>
+<main id="conteudo">
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">What this kit is for</p>
 <p class="frase"><strong>If an AI company closes your account or changes the rules, you swap out just that part and the rest of your work keeps going.</strong> This free kit helps with three things:</p>
 <ul class="tres-j">
-<li>seeing what's missing at each of the 4 levels, with a diagnosis and a worksheet;</li>
-<li>setting up your project folder so it opens in more than one AI program;</li>
-<li>building your own robot, which tries another AI when the first one fails.</li>
+<li>seeing what is missing at each of the 4 levels, with a diagnosis and a worksheet;</li>
+<li>getting your project folder ready to open in more than one AI program;</li>
+<li>building a robot of your own, which tries another AI when the first one fails.</li>
 </ul>
-<p class="mut">It's for anyone who uses AI that works on the files on their computer, like Claude Code, Codex, Antigravity or OpenCode. If you only use the website, you can start with the worksheet.</p>
-<h2 style="margin-top:44px">Why now</h2>
-<p class="sub">On December 16, 2026, someone on the Claude Code team wrote that "some legit accounts" got caught in the anti-abuse blocks. The company didn't say how many. Back in 2024, according to NVIDIA's blog, its CEO, Jensen Huang, was already saying that every country needs to own the production of its own intelligence. He was talking about countries. The same question applies to your work.</p>
-<p class="analogia"><b>Like in everyday life:</b> it's like having your home, car, phone and bank all under one contract. It works fine until the day that contract gets canceled.</p>
+<p class="mut">It is for people who use AI that works on the files on their computer, like Claude Code, Codex, Antigravity or OpenCode. If you only use the website, you can start with the worksheet.</p>
+<h2 class="h2b">Why now</h2>
+<p class="sub">On December 16, 2026, someone on the Claude Code team wrote that "some legit accounts" got caught in the blocks against abuse. The company did not say how many. There are also reports going around of people and a small consulting firm that lost access overnight. We have not confirmed those cases.</p>
+<p class="analogia"><b>In everyday life:</b> it is like having your house, car, phone and bank all on the same contract. It works fine until the day the contract is canceled.</p>
 </div></div></section>
 
 <section id="quem"><div class="wrap">
-<p class="kicker">Who it is for</p>
-<h2>It's for you if…</h2>
-<div class="publicos">
-<article class="pub"><img alt="File box with papers next to a closed laptop" class="quem-img" height="507" loading="lazy" src="../assets/arquivos.jpg" width="760"/>
-<h3>You don't know where your work is</h3>
-<p>Some of it is on your computer. Some of it exists only inside an account. You only find out which is which when you need it.</p>
-<p class="usa">Uses: the diagnosis and the worksheet</p></article>
-<article class="pub"><img alt="Steering wheel of a modern car" class="quem-img" height="507" loading="lazy" src="../assets/programa.jpg" width="760"/>
-<h3>You work in the same program every day</h3>
-<p>The project instructions were written for that program. In another one, the AI starts out knowing nothing.</p>
-<p class="usa">Uses: the ready folder and the switch test</p></article>
-<article class="pub"><img alt="White robot working on a laptop" class="quem-img" height="507" loading="lazy" src="../assets/robo.jpg" width="760"/>
-<h3>You left tasks running on their own</h3>
-<p>The morning summary and the weekly report rely on the same account. If it stops, they stop without warning.</p>
-<p class="usa">Uses: the robot with a backup program</p></article>
+<p class="kicker">Where to start</p>
+<h2>Pick the sentence that sounds like you</h2>
+<p class="sub">There are 4 levels. Each one works on its own, so you don't need to do everything today.</p>
+<div class="mapa">
+<a class="mp cor1" href="#parte-1"><img alt="Serious man looking at his laptop, with folders on the desk" height="507" loading="lazy" src="../assets/quem-arquivos.jpg" width="760"><span class="mp-n">1 · Files</span><b>“I don't know where my work is”</b><span class="mp-d">Part of it is on your computer, part exists only in the account.</span></a>
+<a class="mp cor2" href="#parte-2"><img alt="Young man smiling next to his laptop" height="507" loading="lazy" src="../assets/quem-programa.jpg" width="760"><span class="mp-n">2 · Program</span><b>“I always use the same program”</b><span class="mp-d">In another one, the AI would start out knowing nothing.</span></a>
+<a class="mp cor3" href="#parte-3"><img alt="Woman looking unsure in front of her laptop" height="507" loading="lazy" src="../assets/quem-modelo.jpg" width="760"><span class="mp-n">3 · Model</span><b>“I don't know who reads what I send”</b><span class="mp-d">Whoever made the model isn't always the one who receives it.</span></a>
+<a class="mp cor4" href="#parte-4"><img alt="Shop owner in an apron smiling at the counter" height="507" loading="lazy" src="../assets/quem-robo.jpg" width="760"><span class="mp-n">4 · Robots</span><b>“I have tasks running on their own”</b><span class="mp-d">If the account stops, they stop with it.</span></a>
 </div>
 </div></section>
 
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="The six features of the AI Without Dependence kit" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
-<hr class="risco"/>
-<p class="kicker">How it works</p>
+<figure class="largo topo-sec"><img alt="The six resources in the AI Without Dependence kit" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"></figure>
+<hr class="risco">
+<p class="kicker">How to do it</p>
 <h2>From diagnosis to robot, in 5 steps</h2>
-<p class="sub">You don't have to do it all today. Step 1 already shows you where to start.</p>
+<p class="sub">This is the whole path, with who does each part. The ready-made prompt for each step is inside its level. First time? Before you start, <a href="#comecar">paste the kit's prompt</a> into your AI.</p>
 <div class="passos">
-<article class="passo">
+<article class="passo cor1">
 <header><span class="n">1</span><h3>You see what's missing at each level</h3></header>
 <div class="quem"><span class="tag prog">The program</span><p>It looks at your project folder and tells you what's right, what's missing, and what only you can check.</p></div>
 <div class="quem"><span class="tag">You</span><p>You write down on the worksheet what lives only in the cloud.</p></div>
 <p class="porque"><span>Why</span> No program can see from the outside what's inside your account.</p>
-</article>
-<article class="passo">
+<a class="ir" href="#parte-1">Do it now, in level 1</a></article>
+<article class="passo cor2">
 <header><span class="n">2</span><h3>The folder now works with more than one AI</h3></header>
 <div class="quem"><span class="tag prog">The program</span><p>It shows you what it's going to do first. Once you say yes, it puts the instructions in a file that several programs can read, and it keeps the old one.</p></div>
 <p class="porque"><span>Why</span> Each program looks for its instructions in a file with a different name.</p>
-</article>
-<article class="passo">
+<a class="ir" href="#parte-2">Do it now, in level 2</a></article>
+<article class="passo cor2">
 <header><span class="n">3</span><h3>Two programs do the same task</h3></header>
 <div class="quem"><span class="tag">The AI</span><p>Each one works in its own copy of the folder.</p></div>
 <div class="quem"><span class="tag prog">The program</span><p>It runs your test on each copy and shows which one passed.</p></div>
 <p class="porque"><span>Why</span> Only trust the backup program after you've seen it work.</p>
-</article>
-<article class="passo">
+<a class="ir" href="#parte-2">Do it now, in level 2</a></article>
+<article class="passo cor3">
 <header><span class="n">4</span><h3>You pick a second model</h3></header>
 <div class="quem"><span class="tag">You</span><p>You decide whether it runs on your computer or on a pay-as-you-go service.</p></div>
 <div class="quem"><span class="tag prog">The program</span><p>It writes the setup file, without saving your key in it.</p></div>
 <p class="porque"><span>Why</span> That way you change who answers without changing the screen you work on.</p>
-</article>
-<article class="passo">
+<a class="ir" href="#parte-3">Do it now, in level 3</a></article>
+<article class="passo cor4">
 <header><span class="n">5</span><h3>The robot becomes yours</h3></header>
 <div class="quem"><span class="tag prog">The program</span><p>It calls the first AI. If that one is out of quota or down, it calls the next one and saves the answer on your disk.</p></div>
 <div class="quem"><span class="tag">You</span><p>You read the first answer, and only then set the schedule.</p></div>
 <p class="porque"><span>Why</span> The task and the memory stay with you, not inside the account.</p>
+<a class="ir" href="#parte-4">Do it now, in level 4</a></article>
+<article class="passo extra">
+<header><span class="n" aria-hidden="true">+</span><h3>Want it all in writing?</h3></header>
+<p>Ask your AI: “Write the kit plan for this project.” The program creates the file <code>MEU-PLANO.md</code>, with what is left to do in your case.</p>
 </article>
 </div>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 4 levels</p>
-<h2>What's yours at each level?</h2>
+<h2>What is yours at each level?</h2>
 <p class="sub">Think of a car. The paperwork is your files, the steering wheel is the program, the engine is the model, and the autopilot is the robots.</p>
-<div class="jeitos-l">
-<article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Where the conversation lives</span><button data-btn="" type="button">Pause</button></div>
-<div class="c1"><p data-at="1"><b>Website</b><i class="nv">in the cloud</i></p><p data-at="2"><b>App's cloud mode</b><i class="nv">in the cloud</i></p><p data-at="3"><b>App's local mode</b><i class="ok">with you</i></p><p class="fim" data-at="4">What's in the cloud goes on the worksheet</p></div></div>
-<div class="jl-txt">
-<p class="num">Level 1</p>
-<h3>Files: where is your work?</h3>
-<p class="bom">Work in a folder on your computer and know what stayed in the cloud.</p>
-<p>In Claude Code and Codex, you choose between working on your computer or in the cloud. In Claude's Cowork, since October 6, 2026, new tasks on the Pro, Max, and Ultra plans run in the cloud; your folders stay on your computer. In the new Projects, still in testing, conversations also run in the cloud. You can use your phone to follow what's running on your computer, but the computer has to stay on.</p>
-<p class="analogia"><b>Like in everyday life:</b> a document in your own drawer is there whenever you want it. In someone else's safe, you get it only during their hours.</p>
-<ul class="chips"><li>the kit shows what's here</li><li>you write down what's there</li></ul>
+
+<nav class="trilha" aria-label="The 4 levels">
+<a class="cor1" href="#parte-1" data-ir="1">1. Files</a><a class="cor2" href="#parte-2" data-ir="2">2. Program</a><a class="cor3" href="#parte-3" data-ir="3">3. Model</a><a class="cor4" href="#parte-4" data-ir="4">4. Robots</a>
+</nav>
+
+<!-- ===== PARTE 1 ===== -->
+<article class="parte cor1" id="parte-1" data-parte="1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h" tabindex="-1">Where is your work?</h3>
+<p class="resposta">Part of it is on your computer and part exists only in the company's account. <b>What is only in the account can end up out of your reach</b> if the account closes.</p>
+</div><figure><img alt="White box full of colorful folders next to a laptop" height="505" loading="lazy" src="../assets/nivel-1.jpg" width="900"></figure></div>
+
+<div class="lab" data-lab="onde">
+<h4>Close the account and see what's left</h4>
+<p class="op-t" id="l1a">I work in</p>
+<div class="ops" role="group" aria-labelledby="l1a"><button type="button" data-onde="site">Website</button><button type="button" data-onde="cowork">Claude's Cowork</button><button type="button" data-onde="nuvem">Claude Code or Codex, in the cloud</button><button type="button" data-onde="local">Claude Code or Codex, on the computer</button></div>
+<button class="chave" type="button" data-conta aria-pressed="false"><i aria-hidden="true"></i><span>Account open: tap to close</span></button>
+<div class="dois" aria-live="polite">
+<div class="lugar com"><h5>On your computer</h5><ul data-pc></ul></div>
+<div class="lugar emp"><h5 data-fechada="door closed">In the company's account</h5><ul data-em></ul></div>
 </div>
+<p class="moral" data-moral></p>
+</div>
+
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Find out what you would lose if the account closed</h4></div>
+<p class="antes">First time? Before you start, <a href="#comecar">paste the kit's prompt</a> into your AI.</p>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Run the kit's diagnosis on this project's folder.”</p></div><div><h5>You see</h5><p>The 4 levels, with <code>[ok]</code>, <code>[falta]</code> (missing) and <code>[ver]</code> (check). At the end: <code>Nada foi mudado.</code> (Nothing was changed.)</p></div><div><h5>If it goes wrong</h5><p>Did you get <code>não achei a pasta</code> (I couldn't find the folder)? Tell the AI the right path.</p></div></li>
+<li><div><h5>You choose in the app</h5><p>In Claude, the Code tab in Local mode. In Codex, this computer under “Work in”.</p></div><div><h5>You see</h5><p>New work uses the files in your folder.</p></div><div><h5>If it goes wrong</h5><p>Are you in Cowork? On the Pro, Max and Ultra plans it only runs in the cloud. Use the Code tab.</p></div></li>
+<li><div><h5>You write down</h5><p>On the <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/FICHA.en.md" target="_blank" rel="noopener">worksheet</a>, what exists only in the account today. In the account settings, look for the option to export your data.</p></div><div><h5>You see</h5><p>A short list of what you would lose.</p></div><div><h5>If it goes wrong</h5><p>Too many conversations? The <a href="https://inematds.github.io/plano-b-da-ia/guia/en/" target="_blank" rel="noopener">AI Plan B</a> helps you save them.</p></div></li>
+</ol>
+
+<div class="quiz">
+<h4>Check that it's clear</h4>
+<p>Ana used Cowork all week, on the Pro plan. Her account closed. What stays on the computer?</p>
+<div class="ops"><button type="button" data-q="The conversations are saved in the account. What stays on the computer is the folders.">The conversations</button><button type="button" data-q="ok|Right. Her folders stay on the computer. The conversations stay in the account.">The folders</button><button type="button" data-q="The conversations stay in the account. Only the folders stay with her.">Everything</button></div>
+<p class="dito" aria-live="polite"></p>
+</div>
+
+<div class="fundo"><h4>Go deeper</h4>
+<details><summary>They closed my account. Now what?</summary><p>Sign in to the blocked account and appeal from there. Don't create another one: that is what the <a href="https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals" target="_blank" rel="noopener">official Anthropic page</a> says to do. In general you can still export your data, but what you can download depends on the reason for the block.</p></details>
+<details><summary>Where on the computer are the conversations kept?</summary><p>Claude Code keeps them in the <code>.claude</code> folder, inside your user folder, for 30 days. You can change that time limit. Codex keeps them in the <code>.codex</code> folder. The Claude Code ones are in plain text, with no encryption: be careful about who uses your machine. Anthropic also keeps what you send for a while.</p></details>
+<details><summary>What about Claude's new Projects?</summary><p>They are in testing and split the work into conversations that run in the cloud. The documentation also describes how to run them on your computer. Before you put anything important there, check where it is running.</p></details>
+<details><summary>If I work on the computer, can I still use my phone?</summary><p>Yes. From your phone you can follow what is running on your computer, but the computer has to stay on. That's the trade-off: a little less convenience, and the work stays with you.</p></details>
+<details><summary>Is it safe if it's only on my computer?</summary><p>If it breaks, you lose it all the same. That's why the diagnosis also checks whether the project has a version history and a second place to keep a copy. It can be another drive or a private repository.</p></details>
+</div>
+<p class="analogia"><b>In everyday life:</b> a document in your own drawer is yours to grab at any time. In someone else's safe, only during their hours.</p>
+<p class="guarde"><span>Keep this in mind</span> Work in a folder of your own and know what exists only in the account.</p>
 </article>
-<article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>One file, many programs</span><button data-btn="" type="button">Pause</button></div>
-<div class="c2"><p class="arq" data-at="1"><b>AGENTS.md</b><small>the instructions, written once</small></p><p data-at="2">Claude Code</p><p data-at="3">Codex</p><p data-at="4">Antigravity and OpenCode</p></div></div>
-<div class="jl-txt">
-<p class="num">Level 2</p>
-<h3>Program: does the same folder open in another one?</h3>
-<p class="bom">Have a second program installed and already tested.</p>
-<p>The program is the screen where you type your prompt (tech people call it a harness). If you work alone, one option is OpenCode: it's open source and lets you switch models without switching screens. For a team, Open WebUI is a server your team opens in the browser, with groups, permissions, and shared prompts. Its license limits rebranding.</p>
-<p>A note on subscriptions: OpenCode lets you sign in with a paid ChatGPT plan. A Claude subscription is reserved for Anthropic's own programs.</p>
-<p class="analogia"><b>Like in everyday life:</b> a good driver can switch cars and keep going. The map is the same.</p>
-<ul class="chips"><li>the kit sets up the folder</li><li>the kit compares the programs</li></ul>
+
+<!-- ===== PARTE 2 ===== -->
+<article class="parte cor2" id="parte-2" data-parte="2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h" tabindex="-1">Does the same folder open in another AI program?</h3>
+<p class="resposta">Yes, but the AI may start out <b>knowing nothing</b> about your project. Each program looks for the instructions in a file with a different name. Fix this once and switch whenever you want.</p>
+</div><figure><img alt="A yellow folder between two different laptops" height="505" loading="lazy" src="../assets/nivel-2.jpg" width="900"></figure></div>
+
+<div class="lab" data-lab="programa">
+<h4>Switch programs and see what each one reads</h4>
+<p class="op-t" id="l2a">Open the folder with</p>
+<div class="ops" role="group" aria-labelledby="l2a"><button type="button" data-p="claude">Claude Code</button><button type="button" data-p="codex">Codex</button><button type="button" data-p="agy">Antigravity</button><button type="button" data-p="open">OpenCode</button></div>
+<button class="chave" type="button" data-kit aria-pressed="false"><i aria-hidden="true"></i><span>Folder as it started out: tap to prepare it</span></button>
+<div class="cena">
+<div class="cx"><h5>Your folder</h5><div data-arqs></div></div>
+<div class="fio" aria-hidden="true"><i></i></div>
+<div class="cx prog" aria-live="polite"><h5 data-pn></h5><p class="fala" data-fala></p><small data-pq></small></div>
 </div>
+</div>
+
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Prepare the folder and test the switch</h4></div>
+<p class="antes">First time? Before you start, <a href="#comecar">paste the kit's prompt</a> into your AI.</p>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Simulate preparing this folder and show me before you change anything.”</p></div><div><h5>You see</h5><p>Lines that start with <code>faria:</code> (would do) and, at the end, <code>Nada foi mudado.</code> (Nothing was changed.)</p></div><div><h5>If it goes wrong</h5><p>Do both files exist, and are they different? Ask the AI to merge everything into <code>AGENTS.md</code>.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Go ahead. Then run it again to check.”</p></div><div><h5>You see</h5><p>First, <code>feito:</code> (done). The second time, <code>A pasta já está pronta para mais de um programa de IA.</code> (The folder is already ready for more than one AI program.)</p></div><div><h5>If it goes wrong</h5><p>Want to undo it? Ask the AI to bring back <code>CLAUDE.md.antes</code>, the copy of what was there before.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Run the switch test with the kit's sample bike shop, in my two programs.”</p></div><div><h5>You see</h5><p>A table. In the “depois” (after) column, <code>PASSOU</code> (passed) means that program did the task.</p></div><div><h5>If it goes wrong</h5><p><code>não está instalado</code> (is not installed): the kit uses the terminal version of each program. If you only have the app, ask the AI to check what is missing.</p></div></li>
+</ol>
+
+<div class="quiz">
+<h4>Check that it's clear</h4>
+<p>Beto's folder only has <code>CLAUDE.md</code>. Besides Claude Code, which program can read those instructions?</p>
+<div class="ops"><button type="button" data-q="Codex looks for AGENTS.md. Go back to the buttons above and try all four.">Codex</button><button type="button" data-q="Antigravity looks for AGENTS.md or GEMINI.md. Go back to the buttons above and try all four.">Antigravity</button><button type="button" data-q="ok|Right. Without AGENTS.md, OpenCode accepts CLAUDE.md.">OpenCode</button></div>
+<p class="dito" aria-live="polite"></p>
+</div>
+
+<div class="fundo"><h4>Go deeper</h4>
+<details><summary>Which program should you keep as a backup if you work alone?</summary><p>If you already have Claude Code, Codex or Antigravity, one of them can be the backup for another. OpenCode is the open-source option. It comes as an app, in the terminal and in the browser, and it switches models without switching screens: <code>/connect</code> connects a company and <code>/models</code> switches the model.</p></details>
+<details><summary>And for a team?</summary><p><a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">Open WebUI</a> is a server your team gets into through the browser. It has an administrator, groups and permissions. Saved prompts and skills start out private, and each person chooses who to share them with. The license limits changing the program's name and logo. The kit includes the setup, which we have not tested yet.</p></details>
+<details><summary>Can you use the subscription you already pay for in another program?</summary>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Subscription</th><th>In OpenCode</th></tr></thead><tbody>
+<tr><th>ChatGPT Plus or Pro</th><td>works</td></tr>
+<tr><th>Google AI Ultra</th><td>works in a pilot phase; Google records prompts and answers to improve its models</td></tr>
+<tr><th>Claude</th><td>the terms reserve this login for Claude Code and Anthropic's apps</td></tr></tbody></table></div>
+<p>A program offering the button does not mean the company allows it.</p></details>
+<details><summary>What else does the kit create in the folder?</summary><p><code>ESTADO.md</code>, with what was done, what is left and the next step. It is how the other AI picks up where you left off. If you have skills (recipes you taught the AI), the kit copies them to a folder the other programs also read. The originals stay.</p></details>
+<details><summary>And the switch test on your own project?</summary><p>It needs two things: the task written in a file and a test, which is a command that tells you if the work came out right. The test has to fail today and pass when the task is done. Ask your AI to set up both with you. For text-only work, with no automatic test, give the same task to both programs and compare the results yourself. The test works on copies, and your original does not change.</p></details>
+</div>
+<p class="analogia"><b>In everyday life:</b> a good driver switches cars and keeps going. The map is the same.</p>
+<p class="guarde"><span>Keep this in mind</span> Instructions go in AGENTS.md, and CLAUDE.md only points to it.</p>
 </article>
-<article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Where your prompt goes</span><button data-btn="" type="button">Pause</button></div>
-<div class="c3"><p data-at="1">✉️ Your prompt</p><p class="nao" data-at="2">Company that <b>created</b> the model</p><p class="sim" data-at="3">Company that <b>runs</b> the model</p><p data-at="4">🔎 Does it store? Train? Which country?</p></div></div>
-<div class="jl-txt">
-<p class="num">Level 3</p>
-<h3>Model: who answers and who receives?</h3>
-<p class="bom">Have a second model and know who runs it.</p>
-<p>With a subscription, the steering wheel and the engine come from the same company: if your account is closed, you lose both. There are open-weight models, which other companies can run. Using a model created in China doesn't mean your prompt goes there: it goes to whoever runs it. There are U.S. companies running DeepSeek and Qwen. Check where each one is headquartered, what it stores, and whether it trains on your data. The headquarters is the company's home country, not a guarantee of where the server is.</p>
-<p>You can also run a model on your own computer, if it has enough memory.</p>
-<p class="analogia"><b>Like in everyday life:</b> the recipe comes from a chef, but the kitchen that makes the dish is the one that takes your order.</p>
-<ul class="chips"><li>the kit writes the settings</li><li>you choose who runs it</li></ul>
+
+<!-- ===== PARTE 3 ===== -->
+<article class="parte cor3" id="parte-3" data-parte="3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h" tabindex="-1">Who gets what you send?</h3>
+<p class="resposta">Whoever <b>runs</b> the model, not whoever created it. The model is the engine: it writes the answer on some company's computer, or on yours.</p>
+</div><figure><img alt="Two engines side by side, one chrome and one pink" height="505" loading="lazy" src="../assets/nivel-3.jpg" width="900"></figure></div>
+
+<div class="lab" data-lab="modelo">
+<h4>Choose who runs it and see where your prompt goes</h4>
+<p class="op-t" id="l3a">I use</p>
+<div class="ops" role="group" aria-labelledby="l3a"><button type="button" data-m="claude">Claude subscription</button><button type="button" data-m="deepseek">DeepSeek, run by DeepSeek</button><button type="button" data-m="deepinfra">DeepSeek, run by DeepInfra</button><button type="button" data-m="local">Open model, on my computer</button></div>
+<div class="rota" aria-live="polite">
+<div class="cx voce"><h5>You</h5><p>send the prompt</p></div>
+<div class="fio" aria-hidden="true"><i></i></div>
+<div class="cx roda"><h5>Who runs it</h5><p class="gr" data-roda></p><small data-sede></small></div>
+<div class="cx criou"><h5>Who created it</h5><p class="gr" data-criou></p><small data-recebe></small></div>
 </div>
+<dl class="fichinha"><div><dt>Uses it for training?</dt><dd data-treina></dd></div><div><dt>Keeps the prompt?</dt><dd data-guarda></dd></div><div><dt>If this door closes</dt><dd data-fecha></dd></div></dl>
+<p class="mini">DeepInfra and Fireworks are companies that run models created by others. Checked on December 24, 2026, at <a href="https://openrouter.ai/providers" target="_blank" rel="noopener">OpenRouter</a> and at <a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener">Anthropic</a> (personal plans). This can change.</p>
+</div>
+
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Write down who gets it and choose a second model</h4></div>
+<p class="antes">First time? Before you start, <a href="#comecar">paste the kit's prompt</a> into your AI.</p>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Help me fill in on the worksheet who runs each model I use.”</p></div><div><h5>You see</h5><p>One line per model: who runs it, the country where it is based, whether it trains, and how long it keeps your prompts.</p></div><div><h5>If it goes wrong</h5><p>Couldn't find the answer? Write “I don't know” and don't send sensitive data through there.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Install <a href="https://opencode.ai/docs/" target="_blank" rel="noopener">OpenCode</a> with me and help me choose a model.” It runs on your computer, with Ollama, or you pay per use, on OpenRouter.</p></div><div><h5>You see</h5><p>Ask for the diagnosis again: <code>OpenCode está instalado</code> (OpenCode is installed).</p></div><div><h5>If it goes wrong</h5><p>Don't want to install anything? Stop at the step above: it already gives you the main thing.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Set up the model I chose in this folder's OpenCode and test a simple question with me.”</p></div><div><h5>You see</h5><p><code>escrevi</code> (I wrote) and the file name. Then, the answer from the second model.</p></div><div><h5>If it goes wrong</h5><p>Delete <code>opencode.json</code> and everything goes back to how it was. We have not yet tested this step with a real model.</p></div></li>
+</ol>
+
+<div class="quiz">
+<h4>Check that it's clear</h4>
+<p>Carla uses a model created in China, running at a company in the United States. Who does her prompt go to?</p>
+<div class="ops"><button type="button" data-q="ok|Right. It goes to the company that runs it. Its rule on keeping and training is the one that counts.">To whoever runs it</button><button type="button" data-q="Whoever created it doesn't get it just for having created it. The prompt goes to whoever runs it.">To whoever created it</button><button type="button" data-q="It only goes to whoever runs the model.">To both</button></div>
+<p class="dito" aria-live="polite"></p>
+</div>
+
+<div class="fundo"><h4>Go deeper</h4>
+<details><summary>What is an open-weight model?</summary><p>It is a model that the company published for others to download and run. Several companies can offer the same one. If one closes the door, you look for another that runs the same model. Open does not mean they showed how it was trained.</p></details>
+<details><summary>How do you choose a company that doesn't keep your prompts?</summary><p>The OpenRouter list shows, for each one, whether it trains on your data, how long it keeps it, and the country where it is based. In your account, the privacy section limits who can get your prompts. Choose this before your first use.</p></details>
+<details><summary>Where is the key for the paid service kept?</summary><p>The key is the password that unlocks the service and triggers the charges. The kit does not save it in the project file: it only writes down the name of the place where it is stored on your computer. That place is called <code>OPENROUTER_API_KEY</code>. Ask your AI to show you where it is and type the key there yourself, without pasting it into the chat.</p></details>
+<details><summary>Does the home country guarantee where the server is?</summary><p>No. The home country is where the company is based. The server can be in another one. If your contract requires a specific country, ask the company.</p></details>
+<details><summary>Can I run it on my computer?</summary><p>Yes, if it has enough memory for that. Ollama is a free program that does this. One example of an open model is Qwen4-35B-A3B, from December 2026. Some people mention 32 GB of memory on the graphics card, an unconfirmed number: the maker doesn't say. Check the size before you download.</p></details>
+<details><summary>Is an open model cheaper?</summary><p>It depends on the model, the company that runs it, and how much you use it. With pay per use, the bill goes up with volume. Compare it with your subscription before you switch.</p></details>
+</div>
+<p class="analogia"><b>In everyday life:</b> the recipe is a chef's, but the one who takes your order is the kitchen that makes the dish.</p>
+<p class="guarde"><span>Keep this in mind</span> Before you send, ask who runs it.</p>
 </article>
-<article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>The 8 a.m. robot (illustration)</span><button data-btn="" type="button">Pause</button></div>
-<div class="c1"><p data-at="1"><b>8:00 a.m.</b> wakes up</p><p data-at="2"><b>1st AI</b><i class="nv">out of quota</i></p><p data-at="3"><b>2nd AI</b><i class="ok">answered</i></p><p class="fim" data-at="4">Summary saved in your folder</p></div></div>
-<div class="jl-txt">
-<p class="num">Level 4</p>
-<h3>Robots: is what works on its own yours?</h3>
-<p class="bom">Start with a simple task that only reads and summarizes.</p>
-<p>Claude Duet, ChatGPT's dots, Grok Bot, and Gemini agent work while you sleep, in each company's cloud. They're useful, and they stop when the account does. This kit's robot is a folder: the task, the memory, the order of the AIs, and the answers.</p>
-<p>Want something bigger? OpenBot, Hermes Agent, and OpenClaw also run on your computer. OpenBot shows its code, but the license doesn't allow commercial use. All three have had security warnings: keep them up to date.</p>
-<p class="analogia"><b>Like in everyday life:</b> the cake recipe is in your own notebook. If one oven breaks, you use your neighbor's.</p>
-<ul class="chips"><li>the kit creates the robot</li><li>you schedule it if you want</li></ul>
+
+<!-- ===== PARTE 4 ===== -->
+<article class="parte cor4" id="parte-4" data-parte="4" aria-labelledby="p4h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p4h" tabindex="-1">Is what works on its own yours?</h3>
+<p class="resposta">Only if the task, the memory and the answers stay with you. The robot in this kit is <b>a folder on your computer</b>. If the first AI fails, it calls the next one.</p>
+</div><figure><img alt="White robot with a black visor putting a sheet of paper into a yellow folder" height="505" loading="lazy" src="../assets/nivel-4.jpg" width="900"></figure></div>
+
+<div class="lab" data-lab="robo">
+<h4>Turn off one piece and see if the 8 a.m. summary still gets done</h4>
+<div class="chaves"><button class="chave" type="button" data-r="pc" aria-pressed="true"><i aria-hidden="true"></i><span>Computer on</span></button><button class="chave" type="button" data-r="a" aria-pressed="true"><i aria-hidden="true"></i><span>1st AI available</span></button><button class="chave" type="button" data-r="b" aria-pressed="true"><i aria-hidden="true"></i><span>2nd AI available</span></button></div>
+<ol class="fila" aria-live="polite"><li data-f="pc"><b>8 a.m.</b><span></span></li><li data-f="a"><b>1st AI</b><span></span></li><li data-f="b"><b>2nd AI</b><span></span></li><li data-f="fim"><b>Summary</b><span></span></li></ol>
+<p class="moral" data-moral></p>
 </div>
+
+<div class="faca-cab"><p class="kicker">How to do it</p>
+<h4 class="faca-t">Create your first robot</h4></div>
+<p class="antes">First time? Before you start, <a href="#comecar">paste the kit's prompt</a> into your AI.</p>
+<ol class="faz">
+<li><div><h5>You ask the AI</h5><p>“Create a kit robot that reads this folder. Use my two programs.”</p></div><div><h5>You see</h5><p><code>robô criado em</code> (robot created in) and the order of the programs. Tell the AI what the robot should do, so it can write that in <code>TAREFA.md</code>.</p></div><div><h5>If it goes wrong</h5><p>Did it say there is only one program? The kit uses the terminal version of each one. Ask the AI to check what is missing.</p></div></li>
+<li><div><h5>You ask the AI</h5><p>“Run the robot once.”</p></div><div><h5>You see</h5><p>Which program answered and a new file in <code>saidas/</code>. Read it and compare it with your files: AI makes mistakes.</p></div><div><h5>If it goes wrong</h5><p><code>sem cota ou sem login</code> (no quota or not logged in): you hit your plan's limit or you got signed out. Open the program and read the warning.</p></div></li>
+<li><div><h5>You schedule it</h5><p>Only after you like the answer: “Schedule this robot with me for 8 a.m.” This works on Linux; we have not tested it on Mac yet.</p></div><div><h5>You see</h5><p>One line of text. The AI helps you paste it into the scheduler, the list of tasks that run at a set time.</p></div><div><h5>If it goes wrong</h5><p>On Windows the kit does not schedule yet: run it by hand. No new file the next day? Check <code>agenda.log</code>.</p></div></li>
+</ol>
+
+<div class="quiz">
+<h4>Check that it's clear</h4>
+<p>It is 8 a.m. Davi's computer is on, but the first AI is out of quota: the plan's limit ran out. What does the kit's robot do?</p>
+<div class="ops"><button type="button" data-q="It does not wait. Go back to the switches above and turn off only the 1st AI.">Waits for the quota to come back</button><button type="button" data-q="ok|Right. It tries the next one on the list and saves the answer in your folder.">Calls the second AI</button><button type="button" data-q="It only stops if none of them answers. Go back to the switches above and turn off both.">Stops and does nothing</button></div>
+<p class="dito" aria-live="polite"></p>
+</div>
+
+<div class="fundo"><h4>Go deeper</h4>
+<details><summary>What about the ready-made robots from the companies?</summary><p>Claude Duet, ChatGPT's dots, Grok Bot and Gemini agent work in each company's cloud, even when your computer is off. They are useful. The price is that they stop when the account stops. List on your worksheet what each one does for you, and rebuild the most important part outside of them.</p></details>
+<details><summary>I want something bigger than the kit's robot</summary>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th>Program</th><th>Commercial use</th><th>Watch out</th></tr></thead><tbody>
+<tr><th>OpenBot</th><td>the license does not allow it</td><td>it is an app; the data stays on the computer that runs it, but it uses the internet</td></tr>
+<tr><th>Hermes Agent</th><td>the license allows it</td><td>it has had security warnings: keep it updated</td></tr>
+<tr><th>OpenClaw</th><td>the license allows it</td><td>it has had critical warnings: keep it updated</td></tr></tbody></table></div>
+<p>All three run on your computer.</p></details>
+<details><summary>Can the robot damage my files?</summary><p>The kit asks each program for read-only access, and it is the program that enforces that lock. Start with a task that only reads and summarizes. Do not point it at a folder with client data without checking the contract: what it reads goes to the AI that answers.</p></details>
+<details><summary>What is in the robot's folder?</summary><p><code>TAREFA.md</code> says what it does. <code>MEMORIA.md</code> says what it needs to remember, and only you change it. <code>robo.json</code> has the folder it reads and the order of the AIs. <code>saidas/</code> stores the answers.</p></details>
+</div>
+<p class="analogia"><b>In everyday life:</b> the cake recipe is in your notebook. If one oven breaks, you use your neighbor's.</p>
+<p class="guarde"><span>Keep this in mind</span> Task, memory and answers in a folder of your own, with a second AI as backup.</p>
 </article>
-</div>
-<div class="tabela-wrap">
-<table class="tabela">
-<thead><tr><th></th><th>1 · Files</th><th>2 · Program</th><th>3 · Model</th><th>4 · Robots</th></tr></thead>
+
+<div class="lado">
+<h3>The 4 levels side by side</h3>
+<div class="tabela-wrap"><table class="tabela empilha">
+<thead><tr><th>Level</th><th>The question</th><th>If you depend on one company</th><th>What to do today</th></tr></thead>
 <tbody>
-<tr><th>The question</th><td>where is it?</td><td>does it open in another one?</td><td>who receives it?</td><td>whose task is it?</td></tr>
-<tr><th>If you depend on one company</th><td>you lose your history</td><td>you relearn everything</td><td>no one answers</td><td>the tasks all stop together</td></tr>
-<tr><th>What to do today</th><td>fill in the worksheet</td><td>set up the folder</td><td>write down who runs it</td><td>list what runs on its own</td></tr>
-<tr><th>Part of the kit</th><td>Diagnosis</td><td>Ready folder and switch test</td><td>Model switch</td><td>Robot</td></tr>
-</tbody>
-</table>
+<tr class="cor1"><th>1 · Files</th><td data-c="The question">where is it?</td><td data-c="If you depend on one company">you lose your history</td><td data-c="What to do today">fill in the worksheet</td></tr>
+<tr class="cor2"><th>2 · Program</th><td data-c="The question">does it open in another one?</td><td data-c="If you depend on one company">you relearn everything</td><td data-c="What to do today">set up the folder</td></tr>
+<tr class="cor3"><th>3 · Model</th><td data-c="The question">who receives it?</td><td data-c="If you depend on one company">no one answers</td><td data-c="What to do today">write down who runs it</td></tr>
+<tr class="cor4"><th>4 · Robots</th><td data-c="The question">whose task is it?</td><td data-c="If you depend on one company">the tasks all stop together</td><td data-c="What to do today">list what runs on its own</td></tr>
+</tbody></table></div>
 </div>
 </div></section>
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Important questions</p>
 <h2>Two questions before you start</h2>
-<div class="questao">
-<h3 class="q-tit"><span>1</span>Do I have to give up the AI I use today?</h3>
-<p class="sub">No. Keep the one you like best. The change is that it stops being the only one.</p>
-<figure class="q-img"><img alt="Two engines side by side, one silver and one yellow" height="507" loading="lazy" src="../assets/modelo.jpg" width="760"/></figure>
 <div class="duas">
-<div class="bloco">
-<h3>What stays the same</h3>
-<ul class="lista sim">
-<li><div><strong>Your subscription</strong><span>the kit uses the programs you already have.</span></div></li>
-<li><div><strong>Your files</strong><span>the folder stays where it is.</span></div></li>
-</ul>
-</div>
-<div class="bloco">
-<h3>What you gain</h3>
-<ul class="lista sim">
-<li><div><strong>A second program, already tested</strong><span>before the bad day, not during it.</span></div></li>
-<li><div><strong>One shared place for the instructions</strong><span>you write them once.</span></div></li>
-</ul>
-</div>
-</div>
-<p class="analogia"><b>Like in everyday life:</b> nobody trades in their car because they bought a spare tire.</p>
-</div>
-<div class="questao">
-<h3 class="q-tit"><span>2</span>Who gets my data?</h3>
-<p class="sub">Every company that answers. With two AIs, two companies read what you send.</p>
-<div class="duas">
-<div class="bloco">
-<h3>What the kit does</h3>
-<ul class="lista sim">
-<li><div><strong>Leaves the most common password files out of the copy</strong><span>in the switch test, they don't go along. The filter knows the common names, not all of them.</span></div></li>
-<li><div><strong>Doesn't save your key</strong><span>the settings file only says where it is.</span></div></li>
-<li><div><strong>Asks for read-only access for the robot</strong><span>the AI program is the one that enforces this lock.</span></div></li>
-</ul>
-</div>
-<div class="bloco">
-<h3>What is up to you</h3>
-<ul class="lista">
-<li><div><strong>Choosing the folder the robot reads</strong><span>don't point it at client data without checking the contract.</span></div></li>
-<li><div><strong>Checking each company's rules</strong><span>they change. The worksheet has the links.</span></div></li>
-<li><div><strong>Knowing that a copy is not a cage</strong><span>the AI runs under your user account on the computer.</span></div></li>
-</ul>
-</div>
-</div>
-<p class="analogia"><b>Like in everyday life:</b> hiring a second accountant helps, but now two people see your books.</p>
+<div class="bloco questao"><img class="q-foto" alt="Red car with a new spare tire next to it" height="505" loading="lazy" src="../assets/q-estepe.jpg" width="900"><h3 class="q-tit"><span>1</span>Do I have to give up the AI I use today?</h3>
+<p><b>No.</b> Keep using the one you like best. The change is that it stops being the only one. Your subscription and your files stay where they are, and you get a second program tested before the bad day comes.</p>
+<p class="analogia"><b>In everyday life:</b> nobody trades in their car because they bought a spare tire.</p></div>
+<div class="bloco questao"><img class="q-foto" alt="Two magnifying glasses over the same folder of documents" height="505" loading="lazy" src="../assets/q-dados.jpg" width="900"><h3 class="q-tit"><span>2</span>With two AIs, who sees my data?</h3>
+<p><b>Both.</b> Every company that answers reads what you send. In the test, the kit removes the most common password files from the copy, but not all of them. And working in a copy does not lock the AI in: it can still open anything you can open on your computer.</p>
+<p class="analogia"><b>In everyday life:</b> hiring a second accountant helps, but now two people see your books.</p></div>
 </div>
 </div></section>
 
@@ -535,17 +849,18 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 </div>
 <table class="tabela">
 <tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where you change the model</th></tr>
-<tr><td>Diagnosis, folder, and plan</td><td>⚙️ Program</td><td>nothing</td><td>doesn't use a model</td></tr>
-<tr><td>Switch test</td><td>🧠 The AIs you list</td><td>quota from each plan</td><td><code>--motores</code> option; the model is each program's default</td></tr>
-<tr><td>Second model in OpenCode</td><td>🔌 OpenRouter or your computer</td><td>pay-per-use charges or electricity</td><td><code>model</code> field in <code>opencode.json</code></td></tr>
-<tr><td>Robot</td><td>🧠 The first AI to respond</td><td>quota from its plan</td><td><code>motores</code> field in <code>robo.json</code></td></tr>
+<tr><td>Diagnosis, folder, and plan</td><td data-c="Who does it">⚙️ Program</td><td data-c="What it uses">nothing</td><td data-c="Where you change the model">doesn't use a model</td></tr>
+<tr><td>Switch test</td><td data-c="Who does it">🧠 The AIs you list</td><td data-c="What it uses">quota from each plan</td><td data-c="Where you change the model"><code>--motores</code> option; the model is each program's default</td></tr>
+<tr><td>Second model in OpenCode</td><td data-c="Who does it">🔌 OpenRouter or your computer</td><td data-c="What it uses">pay-per-use charges or electricity</td><td data-c="Where you change the model"><code>model</code> field in <code>opencode.json</code></td></tr>
+<tr><td>Robot</td><td data-c="Who does it">🧠 The first AI to respond</td><td data-c="What it uses">quota from its plan</td><td data-c="Where you change the model"><code>motores</code> field in <code>robo.json</code></td></tr>
 </table>
 <p class="sub">The <code>opencode.json</code> file is in your project folder. The <code>robo.json</code> file is in the robot's folder.</p>
 </div></section>
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
-<h2>What you need, and what the kit doesn't promise</h2>
+<h2>What you need to have, and what the kit doesn't promise</h2>
+<p class="sub">The switch test and the robot use the terminal version of the AI programs: the app alone may not be enough. On Windows, the kit doesn't schedule the robot yet.</p>
 <div class="duas">
 <div class="bloco">
 <h3>You need</h3>
@@ -560,7 +875,7 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 <ul class="lista">
 <li><div><strong>To prevent or undo a ban</strong><span>if it happened, appeal through that same account and don't create another one, as the <a href="https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals" target="_blank" rel="noopener">official page</a> advises.</span></div></li>
 <li><div><strong>That the second AI gets it just as right</strong><span>that's why the test exists. Always check the result.</span></div></li>
-<li><div><strong>To save your conversations</strong><span>that's a job for the kit next door, <a href="https://inematds.github.io/plano-b-da-ia/guia/en/" target="_blank" rel="noopener">Plano B da IA</a>.</span></div></li>
+<li><div><strong>To save your conversations</strong><span>that's a job for the kit next door, <a href="https://inematds.github.io/plano-b-da-ia/guia/en/" target="_blank" rel="noopener">AI Plan B</a>.</span></div></li>
 </ul>
 </div>
 </div>
@@ -596,28 +911,23 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 </div></section>
 
 <section id="comecar"><div class="wrap"><div class="col">
-<p class="kicker">In practice</p>
-<h2>Paste this prompt into the AI that works on your computer</h2>
+<figure class="kit-foto"><img alt="Blue toolbox with a folder, clipboard, notebook and colored pencils" height="505" loading="lazy" src="../assets/kit.jpg" width="900"></figure>
+<p class="kicker">Get the kit</p>
+<h2>Copy the prompt, and your AI installs it with you</h2>
 <ol class="tres">
-<li><p>Open an AI program on your computer and choose the folder for a piece of your own work, such as a client or a report. In the Claude app, use the Code tab in Local mode. Then paste the prompt.</p></li>
-<li><p>Read the diagnosis and pick a level to start with.</p></li>
-<li><p>Fill in the worksheet with what exists only in the cloud.</p></li>
-<li><p>Create a robot for a small task and read its first answer.</p></li>
+<li><p>Open an AI program on your computer and choose the folder of one of your projects. In the Claude app, use the Code tab in Local mode.</p></li>
+<li><p>Paste the prompt below. It explains first and only changes something when you say yes.</p></li>
+<li><p>Read the diagnosis and <a href="#jeitos">choose a level to start with</a>. For the switch test and the second model, use the prompts from levels 2 and 3.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>The text is for the AI. You just need to copy it.</p>
-<button class="btn" id="copiar" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+<p>The text is for the AI. You only need to copy it.</p>
+<button class="btn" id="copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the repository https://github.com/inematds/ia-sem-dependencia (README and niveis.py). Explain the 4 levels to me in plain language. Don't change anything yet. After I say yes: 1) download the kit and run the tests; 2) run the diagnosis in my project folder and tell me what's missing at each level; 3) show me what the "pasta" command would do, using --simular, and only do it after I say yes; 4) help me fill in FICHA.en.md: what exists only in the cloud and who runs each model I use; 5) help me create a robot for one of my tasks, run it once, and show me the answer. Don't install any program, don't download any model, don't use a paid key, and don't schedule anything unless I ask. The kit's messages and files are in Portuguese: translate them for me, and write the robot's TAREFA.md in English.</pre>
+<pre id="pedidoTxt">Read the repository https://github.com/inematds/ia-sem-dependencia (README.en.md and niveis.py). Explain the 4 levels to me in plain language. Don't change anything yet. After I say yes: 1) download the kit and run the tests; 2) run the diagnosis in my project folder and tell me what's missing at each level; 3) show me what the "pasta" command would do, using --simular, and only do it after I say yes; 4) help me fill in FICHA.en.md: what exists only in the cloud and who runs each model I use; 5) help me create a robot for one of my tasks, run it once, and show me the answer. Don't install any program, don't download any model, don't use a paid key, and don't schedule anything unless I ask. The kit's messages and the files it creates are in Portuguese: translate them for me, and write the robot's TAREFA.md in English.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
-<div class="cartoes3">
-<div class="bloco"><h3>Just want to understand, without installing?</h3><p class="mut">Fill in the <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/FICHA.en.md" target="_blank" rel="noopener">4-level worksheet</a>. It already shows who you depend on.</p></div>
-<div class="bloco"><h3>Where do I download it?</h3><p class="mut">There's no installer: your AI downloads it and runs it. The repository, the kit's public folder, is <a href="https://github.com/inematds/ia-sem-dependencia" target="_blank" rel="noopener">github.com/inematds/ia-sem-dependencia</a>.</p></div>
-<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands are in the <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, follow the <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
-</div>
+<p class="onde"><b>Where do you download it?</b> There is no installer: your AI downloads it and runs it. The repository, the kit's public folder, is <a href="https://github.com/inematds/ia-sem-dependencia" target="_blank" rel="noopener">github.com/inematds/ia-sem-dependencia</a>. The commands are in the <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, follow the <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p>
 </div></div></section>
 
 <section id="video" data-gv-secao hidden><div class="wrap">
@@ -627,8 +937,6 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
 <!-- VIDEOS:FIM -->
 </div></section>
-
-
 
 <section id="prova"><div class="wrap">
 <p class="kicker">What was tested</p>
@@ -644,12 +952,10 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 <p class="kicker">Questions</p>
 <h2>Questions before you start</h2>
 <div class="faq">
-<details><summary>Do I need to know how to code?</summary><p>No. You paste the prompt, and your AI downloads, runs, and explains. You decide and check.</p></details>
-<details><summary>How is this different from Plano B da IA (AI Plan B)?</summary><p>Plano B saves your conversations and writes the handoff to another AI. This one sets up the four levels for everyday use. The two work together.</p></details>
-<details><summary>I only use AI on the website. Does this work for me?</summary><p>The worksheet works today. For the rest, you need an AI program that works with the files on your computer.</p></details>
-<details><summary>Is an open model cheaper?</summary><p>It depends on the model, the company running it, and how much you use it. Compare it with your own bill before you switch.</p></details>
-<details><summary>Can I use my Claude subscription in another program?</summary><p>Anthropic's terms reserve that login for Claude Code and its own apps. Another program offering the button doesn't change that.</p></details>
-<details><summary>Does the robot work when my computer is off?</summary><p>No. It runs on your machine, so it has to be on at the scheduled time.</p></details>
+<details><summary>Do I need to know how to code?</summary><p>No. You paste the prompt, and your AI downloads, runs and explains. You decide and check.</p></details>
+<details><summary>I only use AI through the website. Does that work?</summary><p>The worksheet works today. For the rest, you need an AI program that works on the files on your computer.</p></details>
+<details><summary>How is this different from AI Plan B?</summary><p>Plan B saves your conversations and writes the handoff to another AI. This one sets up the four levels for everyday use. The two work together.</p></details>
+<details><summary>Where does the idea of owning your own AI come from?</summary><p>In February 2024, according to the <a href="https://blogs.nvidia.com/blog/world-governments-summit/" target="_blank" rel="noopener">NVIDIA blog</a>, its CEO, Jensen Huang, said every country needs to own the production of its own intelligence. He was talking about countries. The question applies to your work too.</p></details>
 </div>
 </div></div></section>
 
@@ -661,6 +967,7 @@ body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
 </div></section>
 
 </main>
+
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
@@ -705,22 +1012,138 @@ var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copie
   });
 })();
 
-/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+/* Full guide: one part open at a time + the four drawings the person plays with. */
 (function(){
-  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
-  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
-    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
-    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
-    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
-    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
-    desenha(s);return s});
-  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
-  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
-  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
-  var rodando=false,ult=0;
-  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
-  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
-  kick();
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), links=$$('.trilha a'), nomes=links.map(function(a){return a.textContent.replace(/^\d\.\s*/,'')});
+  document.documentElement.classList.add('js');
+
+  /* ---- one part at a time ---- */
+  function abre(n,rola){
+    partes.forEach(function(p){
+      var sim=+p.dataset.parte===n;
+      if(sim) p.removeAttribute('hidden');
+      else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':'');   /* the browser search still finds it */
+    });
+    links.forEach(function(a){
+      var k=+a.dataset.ir;
+      if(k===n) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current');
+      if(k===n) a.classList.add('visto');
+    });
+    if(rola){ $('.trilha').parentNode.querySelector('.ancora').scrollIntoView(); $('#p'+n+'h').focus({preventScroll:true}); }
+  }
+  var anc=document.createElement('div'); anc.className='ancora'; $('.trilha').parentNode.insertBefore(anc,$('.trilha'));
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    var prox=i<3?'<a class="btn" href="#parte-'+(i+2)+'">Next level: '+nomes[i+1]+'</a>':'<a class="btn" href="#comecar">Get the kit</a>';
+    d.innerHTML=prox+(i?'<a class="btn ghost" href="#parte-'+i+'">Back: '+nomes[i-1]+'</a>':'');
+    p.appendChild(d);
+    p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){
+    var m=/^#parte-([1-4])$/.exec(location.hash);
+    if(m){abre(+m[1],rola);return}
+    var alvo=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(alvo&&alvo.tagName==='DETAILS'){alvo.open=true;alvo.scrollIntoView()}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a) return;
+    e.preventDefault();
+    if(location.hash!==a.getAttribute('href')) history.pushState(null,'',a.getAttribute('href'));
+    daUrl(true);
+    if(a.classList.contains('ir')){ var f=$(a.getAttribute('href')+' .faca-cab'); if(f) f.scrollIntoView(); }   /* from the step straight to the level's How to do it */
+  });
+  addEventListener('popstate',function(){daUrl(true)});
+  addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* ---- helpers ---- */
+  function escolhe(lab,attr,fn){
+    var bs=$$('[data-'+attr+']',lab);
+    bs.forEach(function(b){b.addEventListener('click',function(){marca(bs,b);fn(b.dataset[attr])})});
+    return function(v){marca(bs,bs.filter(function(b){return b.dataset[attr]===v})[0])};
+  }
+  function marca(bs,b){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)})}
+  function lista(ul,xs){ul.innerHTML=xs.map(function(x){return '<li>'+x+'</li>'}).join('')}
+
+  /* ---- 1: where it is ---- */
+  (function(){
+    var L=$('[data-lab=onde]'), v='cowork', fechada=false, ch=$('[data-conta]',L);
+    var D={
+      site:{pc:['What you already downloaded'],em:['The conversations','What the AI made and you did not download'],m:'Only what you downloaded is left.'},
+      cowork:{pc:['Your folders'],em:['The conversations','The task that was running'],m:'The folders stay. The conversations and the task go with the account.'},
+      nuvem:{pc:['What you already brought to your computer'],em:['The conversations','The work that is still there'],m:'What did not come down to your computer stays on the other side of the door.'},
+      local:{pc:['Your folders','The conversations (in Claude Code, for 30 days)'],em:['Access to the AI'],m:'The work stays with you. You only need another AI to keep going.'}};
+    function pinta(){var d=D[v];lista($('[data-pc]',L),d.pc);lista($('[data-em]',L),d.em);
+      L.classList.toggle('fechada',fechada);ch.setAttribute('aria-pressed',fechada);
+      $('span',ch).textContent=fechada?'Account closed: tap to open':'Account open: tap to close';
+      $('[data-moral]',L).textContent=fechada?d.m:'With the account open, you do not even notice the difference. Close the account up there.';}
+    escolhe(L,'onde',function(x){v=x;pinta()})(v);
+    ch.addEventListener('click',function(){fechada=!fechada;pinta()}); pinta();
+  })();
+
+  /* ---- 2: what the program reads ---- */
+  (function(){
+    var L=$('[data-lab=programa]'), p='codex', kit=false, ch=$('[data-kit]',L);
+    var N={claude:'Claude Code',codex:'Codex',agy:'Antigravity',open:'OpenCode'};
+    function pinta(){
+      var le=kit?(p==='claude'?['CLAUDE.md','AGENTS.md']:['AGENTS.md']):(p==='claude'||p==='open'?['CLAUDE.md']:[]);
+      $('[data-arqs]',L).innerHTML=['CLAUDE.md','AGENTS.md'].map(function(a){
+        var falta=!kit&&a==='AGENTS.md', lido=le.indexOf(a)>=0;
+        return '<div class="arq'+(lido?' lido':'')+(falta?' sumiu':'')+'">'+a+'<span>'+(falta?'does not exist':lido?'✓ read':'not read')+'</span></div>'}).join('');
+      L.classList.toggle('corta',!le.length); ch.setAttribute('aria-pressed',kit);
+      $('span',ch).textContent=kit?'Folder prepared: tap to undo':'Folder as it started: tap to prepare';
+      $('[data-pn]',L).textContent=N[p];
+      $('[data-fala]',L).textContent=le.length?'“I already read the project rules. Go ahead and ask.”':'“I did not find instructions. What is this project?”';
+      $('[data-pq]',L).textContent=kit?(p==='claude'?'It opens CLAUDE.md, which now points to AGENTS.md.':'It reads AGENTS.md, which the kit created with your instructions.')
+        :p==='claude'?'CLAUDE.md is Claude Code\'s own file.':p==='open'?'Without AGENTS.md, it accepts CLAUDE.md.':p==='agy'?'It looks for AGENTS.md or GEMINI.md, and the folder has neither.':'It looks for AGENTS.md, and the folder does not have it.';
+    }
+    escolhe(L,'p',function(x){p=x;pinta()})(p);
+    ch.addEventListener('click',function(){kit=!kit;pinta()}); pinta();
+  })();
+
+  /* ---- 3: who gets it ---- */
+  (function(){
+    var L=$('[data-lab=modelo]'), m='deepinfra';
+    var D={
+      claude:['Anthropic','based in the United States','Anthropic','it is the same company',1,'Only if this option is turned on in your account.','Yes: 30 days, or 5 years if you let it be used for training.','You lose the program and the model together.'],
+      deepseek:['DeepSeek','based in China','DeepSeek','it is the same company',1,'Yes.','Yes.','The model is open: another company can run it.'],
+      deepinfra:['DeepInfra','based in the United States','DeepSeek','does not get your prompt',0,'No.','No.','You switch to another one that runs the same model, like Fireworks.'],
+      local:['You','on your computer','Whoever published the model','does not get your prompt',0,'No. The prompt does not leave your machine.','Only on your computer.','The model is already with you and keeps working.']};
+    function pinta(){var d=D[m];
+      ['roda','sede','criou','recebe'].forEach(function(k,i){$('[data-'+k+']',L).textContent=d[i]});
+      $('.criou',L).classList.toggle('igual',!!d[4]);
+      ['treina','guarda','fecha'].forEach(function(k,i){$('[data-'+k+']',L).textContent=d[5+i]});}
+    escolhe(L,'m',function(x){m=x;pinta()})(m); pinta();
+  })();
+
+  /* ---- 4: the 8 a.m. robot ---- */
+  (function(){
+    var L=$('[data-lab=robo]'), S={pc:true,a:true,b:true};
+    function poe(k,cl,t){var li=$('[data-f='+k+']',L);li.className=cl;$('span',li).textContent=t}
+    function pinta(){
+      $$('[data-r]',L).forEach(function(b){b.setAttribute('aria-pressed',S[b.dataset.r])});
+      var T={pc:['Computer on','Computer off'],a:['1st AI available','1st AI out of quota'],b:['2nd AI available','2nd AI out of quota']};
+      $$('[data-r]',L).forEach(function(b){$('span',b).textContent=T[b.dataset.r][S[b.dataset.r]?0:1]});
+      var ok=S.pc&&(S.a||S.b);
+      poe('pc',S.pc?'sim':'nao',S.pc?'the robot wakes up':'the robot does not wake up');
+      poe('a',!S.pc?'pula':S.a?'sim':'nao',!S.pc?'not called':S.a?'answered':'out of quota');
+      poe('b',!S.pc||S.a?'pula':S.b?'sim':'nao',!S.pc||S.a?(S.pc?'not needed':'not called'):S.b?'answered':'out of quota');
+      poe('fim',ok?'sim':'nao',ok?'saved in your folder':'nothing came out');
+      $('[data-moral]',L).textContent=!S.pc?'The robot lives on your computer. When it is off, the robot does not work.':S.a?'All good on the first one. Now turn off the 1st AI.':S.b?'The first one failed, and you did not even need to wake up.':'Neither one answered. The robot notes the failure, and you see the reason in the log.';
+    }
+    $$('[data-r]',L).forEach(function(b){b.addEventListener('click',function(){S[b.dataset.r]=!S[b.dataset.r];pinta()})}); pinta();
+  })();
+
+  /* ---- check ---- */
+  $$('.quiz').forEach(function(q){
+    var bs=$$('[data-q]',q);
+    bs.forEach(function(b){b.addEventListener('click',function(){
+      bs.forEach(function(x){delete x.dataset.r});
+      var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+      b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):'Not quite. '+t;
+    })});
+  });
 })();
 </script>
 </body>
