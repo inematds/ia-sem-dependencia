@@ -12,6 +12,8 @@ Si la empresa de tu IA cierra tu cuenta o cambia las reglas mañana, ¿qué sigu
 
 Guía completa: **https://inematds.github.io/ia-sem-dependencia/guia/es/** · Construir desde cero: **[PLAYBOOK.es.md](PLAYBOOK.es.md)** · Para completar: **[FICHA.es.md](FICHA.es.md)**
 
+🎬 Video: [¿Dónde queda lo que haces en la IA? Descúbrelo antes de que te cierren la cuenta](https://www.youtube.com/watch?v=n0Zk-4c4Wz8) (4 min 08 s, en portugués)
+
 ## Pídele a tu IA que lo haga contigo
 
 ```

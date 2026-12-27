@@ -12,6 +12,8 @@ Se a empresa da sua IA fechar a sua conta ou mudar as regras amanhã, o que cont
 
 Guia completo: **https://inematds.github.io/ia-sem-dependencia/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · Para preencher: **[FICHA.md](FICHA.md)**
 
+🎬 Vídeo: [Onde fica o que você faz na IA? Descubra antes que a sua conta feche](https://www.youtube.com/watch?v=n0Zk-4c4Wz8) (4 min 08 s)
+
 ## Peça para a sua IA fazer com você
 
 ```

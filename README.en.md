@@ -12,6 +12,8 @@ If the company behind your AI closes your account or changes the rules tomorrow,
 
 Full guide: **https://inematds.github.io/ia-sem-dependencia/guia/en/** · Build from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)** · To fill in: **[FICHA.en.md](FICHA.en.md)**
 
+🎬 Video: [Where does the work you do in AI live? Find out before your account gets closed](https://www.youtube.com/watch?v=n0Zk-4c4Wz8) (4 min 08 s, in Portuguese)
+
 ## Ask your AI to do it with you
 
 ```
