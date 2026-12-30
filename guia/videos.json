@@ -2,6 +2,16 @@
  "versao": 1,
  "videos": [
   {
+   "id": "WAymoSFr2Ug",
+   "tipo": "explicativo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "Não dependa de uma IA só: IA Sem Dependência, os 4 níveis para o seu trabalho não parar",
+   "data": "2026-12-30",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "mgbTx24Us_A",
    "tipo": "short",
    "formato": "9:16",
